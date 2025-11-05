@@ -1,0 +1,13 @@
+<app-header (plussSuns)="pievienot()" [sunuSkaititajs]="patversmesForma.suni.length"></app-header>
+
+<span class="spanKlase">Nosaukums: {{ patversmesForma.nosaukums().value() }}</span>
+<p>Adrese: {{ patversmesForma.adrese().value() }}</p>
+
+<form>
+  @for(s of patversmesForma.suni; track $index; let i = $index){
+  <input type="text" [field]="s.name" placeholder="Suņa vārds" />
+  <input type="number" [field]="s.weight" placeholder="Suņa svars" />
+  <button type="button" (click)="dzestSuni(i)">Dzēst</button>
+  <br />
+  }
+</form>
